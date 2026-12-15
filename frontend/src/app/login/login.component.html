@@ -1,0 +1,19 @@
+<div class="container">
+  <div class="card col-md-4 offset-md-4 mt-5">
+    <div class="card-header">Sign in</div>
+    <div class="card-body">
+      <form [formGroup]="loginForm" (ngSubmit)="handleLogin()">
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text" formControlName="username" class="form-control" autocomplete="username">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" formControlName="password" class="form-control" autocomplete="current-password">
+        </div>
+        <div class="text-danger mb-2" *ngIf="errorMessage">{{ errorMessage }}</div>
+        <button [disabled]="!loginForm.valid" class="btn btn-primary w-100">Sign in</button>
+      </form>
+    </div>
+  </div>
+</div>

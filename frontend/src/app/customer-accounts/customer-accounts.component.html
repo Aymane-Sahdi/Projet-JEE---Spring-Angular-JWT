@@ -1,0 +1,38 @@
+<div class="container mt-2" *ngIf="customer">
+  <div class="card mb-3">
+    <div class="card-header">Customer</div>
+    <div class="card-body">
+      <p class="mb-1"><strong>ID:</strong> {{ customer.id }}</p>
+      <p class="mb-1"><strong>Name:</strong> {{ customer.name }}</p>
+      <p class="mb-0"><strong>Email:</strong> {{ customer.email }}</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Accounts</div>
+    <div class="card-body">
+      <div class="text-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <table class="table" *ngIf="accounts$ | async as accounts">
+        <thead>
+          <tr><th>Account ID</th><th>Type</th><th>Status</th><th class="text-end">Balance</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of accounts">
+            <td class="font-monospace small">{{ a.id }}</td>
+            <td>
+              {{ a.type === 'CurrentAccount' ? 'Current' : 'Saving' }}
+              <span class="text-muted small" *ngIf="a.overDraft != null">(overdraft {{ a.overDraft | number:'1.2-2' }})</span>
+              <span class="text-muted small" *ngIf="a.interestRate != null">({{ a.interestRate }} %)</span>
+            </td>
+            <td>{{ a.status }}</td>
+            <td class="text-end">{{ a.balance | number:'1.2-2' }}</td>
+            <td>
+              <a class="btn btn-sm btn-info" routerLink="/accounts" [queryParams]="{ accountId: a.id }">Operations</a>
+            </td>
+          </tr>
+          <tr *ngIf="accounts.length === 0"><td colspan="5">No accounts yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
